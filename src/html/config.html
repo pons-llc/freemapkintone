@@ -1,0 +1,191 @@
+<section class="settings">
+  <h2>地図情報の初期設定（Free版）</h2>
+  <p>以下の手順で設定してください。</p>
+  <a href="https://www.pons-llc.com/kintone-plugins/map-display/free/" target="_blank" rel="noopener noreferrer">設定方法・お問い合わせはこちら</a>
+
+  <form class="js-submit-settings">
+
+    <!-- カード0: 設定の流れ -->
+    <div class="config-group">
+      <h3 class="config-group-title">設定の流れ</h3>
+      <ol class="guide-steps">
+        <li>
+          <b>アプリのフォームに、次の3つのフィールドを置きます。</b>
+          <ul>
+            <li>緯度を入れるフィールド（［数値］がおすすめ）</li>
+            <li>経度を入れるフィールド（［数値］がおすすめ）</li>
+            <li>地図を表示する［スペース］フィールド。設定画面で［要素ID］に半角英数字（例：<code>map</code>）を入れておきます。</li>
+          </ul>
+        </li>
+        <li><b>数値フィールドを使う場合は、小数点以下の桁数を確認します。</b>初期設定のままだと緯度経度が約11m単位に丸められます（下の「小数点以下の桁数」を参照）。</li>
+        <li><b>この画面</b>で緯度・経度のフィールド、スペースの要素ID、地図の初期位置などを設定して［Save］を押します。</li>
+        <li>アプリの設定画面に戻るので、<b>［アプリを更新］</b>を押すと反映されます。</li>
+      </ol>
+      <div class="guide-note">
+        <p>Free版でできること：一覧画面（表示中のレコードのピン表示・マウスを重ねたときの表示）、詳細画面（ピン表示）、追加・編集画面（地図クリックで緯度経度を入力）。背景は国土地理院の淡色地図です。</p>
+        <p>全件表示・範囲検索・ルート検索・住所からの緯度経度取得・マーカーの色分け・ポップアップ・背景地図の切り替えなどは、有償版でご利用いただけます。</p>
+      </div>
+    </div>
+
+    <!-- カード1: 位置情報 -->
+    <div class="config-group">
+      <h3 class="config-group-title">緯度・経度のフィールド</h3>
+
+      <div class="kintoneplugin-group-item flex-row">
+        <label class="flex-item">
+          <span style="display:inline-block; font-weight: 600; margin-right: 8px;">緯度を入力するフィールド</span>
+          <select id="latselect" class="kintoneplugin-dropdown"><option value="">選択してください</option></select>
+        </label>
+        <label class="flex-item" style="margin-left: 20px;">
+          <span style="display:inline-block; font-weight: 600; margin-right: 8px;">経度を入力するフィールド</span>
+          <select id="lngselect" class="kintoneplugin-dropdown"><option value="">選択してください</option></select>
+        </label>
+      </div>
+      <p class="item-desc">［数値］または［文字列（1行）］のフィールドを選べます。緯度は −90〜90、経度は −180〜180 の10進数（例：緯度 <code>35.681236</code>、経度 <code>139.767125</code>）で保存します。</p>
+
+      <!-- 選んだフィールドとアプリの設定を自動チェックした結果 -->
+      <div id="precisionCheck" class="precision-check"></div>
+
+      <div class="kintoneplugin-group-item" style="margin-top: 20px;">
+        <h3>小数点以下の桁数（数値フィールドを使う場合）</h3>
+        <p class="item-desc">kintone の数値フィールドには、小数に関する設定が2か所あります。地図の位置がずれないよう、両方を確認してください。</p>
+
+        <div class="guide-note warn">
+          <p><b>① アプリの「数値と計算の精度」― 保存される値が丸められます（重要）</b></p>
+          <p>場所：アプリの設定 →［設定］タブ →［その他の設定］の［高度な設定］→［数値と計算の精度］</p>
+          <p>初期設定は［全体の桁数］16・［小数部の桁数］4 です。小数部4桁のままだと、クリックした位置が<b>約11m単位に丸められて保存</b>されます。</p>
+          <p><b>おすすめ：［小数部の桁数］を 6〜8</b>（［全体の桁数］は 16 のままで問題ありません）。整数部に使える桁数は「全体の桁数 − 小数部の桁数」なので、経度の3桁（最大180）が入るよう、全体の桁数は小数部の桁数より3以上大きくしてください。［丸めかた］はどれでもかまいません。</p>
+          <p>変更したら［保存］→［アプリを更新］を押します。変更後は、既存のレコードも次に更新したときに新しい桁数で保存し直されます。</p>
+        </div>
+
+        <table class="guide-table">
+          <thead><tr><th>小数部の桁数</th><th>例（緯度）</th><th>位置の細かさ（目安）</th></tr></thead>
+          <tbody>
+            <tr><td class="num">4（初期設定）</td><td>35.6812</td><td>約11m</td></tr>
+            <tr><td class="num">5</td><td>35.68124</td><td>約1.1m</td></tr>
+            <tr class="recommended"><td class="num">6（おすすめ）</td><td>35.681236</td><td>約0.1m</td></tr>
+            <tr><td class="num">8</td><td>35.68123612</td><td>約1mm</td></tr>
+          </tbody>
+        </table>
+        <p class="item-desc">※ 緯度方向の目安です。経度方向は日本付近では緯度方向の約8割の長さになります。</p>
+
+        <div class="guide-note">
+          <p><b>② 数値フィールドの「小数点以下の表示桁数」― 表示だけが変わります</b></p>
+          <p>場所：フォームの設定で数値フィールドの歯車 →［設定］→［小数点以下の表示桁数］</p>
+          <p>ここで指定した桁数を超える部分は、画面上で切り捨てて表示されます。保存されている値は変わらないので地図の位置はずれませんが、画面で正しい数値を確認できるよう、<b>空欄（指定しない）か、①と同じ桁数</b>にしておくのがおすすめです。</p>
+          <p>［桁区切りを表示する］も表示だけの設定なので、オン・オフどちらでもかまいません。</p>
+        </div>
+
+        <details class="guide-details">
+          <summary>［文字列（1行）］フィールドを使う場合</summary>
+          <div class="guide-note" style="margin-top: 8px;">
+            <p>文字列フィールドは丸められないため、上の①②の設定は不要です。地図クリックで入った値がそのまま保存されます。</p>
+            <p>ただし、数値として並べ替えたり「以上・以下」で絞り込んだりできません。手入力する場合は、半角数字とピリオド（例：<code>35.681236</code>）で入力してください。度分秒（例：35°40'52"）の形式は読み取れません。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- カード2: 初期位置 -->
+    <div class="config-group">
+      <h3 class="config-group-title">地図の初期位置</h3>
+      <div class="kintoneplugin-group-item">
+        <p class="item-desc" style="margin-bottom: 8px;">地図をクリックすると、その位置が初期位置になります。次の場面で地図の中心に使います。</p>
+        <ul class="item-desc" style="margin: 0 0 12px; padding-left: 20px;">
+          <li>一覧画面を開いたとき</li>
+          <li>追加・編集画面で、緯度経度が空で、現在地も取得できなかったとき（位置情報の利用が許可されていない場合など）</li>
+          <li>詳細画面で、緯度経度が空のとき</li>
+        </ul>
+        <div class="flex-row" style="margin-bottom: 12px;">
+          <label class="flex-item">緯度<input type="text" class="kintoneplugin-input-text" id="latitude" style="margin-left: 8px;"></label>
+          <label class="flex-item" style="margin-left: 20px;">経度<input type="text" class="kintoneplugin-input-text" id="longitude" style="margin-left: 8px;"></label>
+        </div>
+        <div id="config-map" style="position:relative; width:400px; height:400px; z-index:1;"></div>
+        <p class="item-desc">未設定の場合は東京駅付近になります。</p>
+      </div>
+    </div>
+
+    <!-- カード3: 表示サイズ・ズーム -->
+    <div class="config-group">
+      <h3 class="config-group-title">表示サイズ・ズーム設定</h3>
+
+      <div class="kintoneplugin-group-item">
+        <h3>レコード画面で地図を表示するスペース</h3>
+        <p class="item-desc" style="margin-bottom: 8px;">フォームに置いた［スペース］フィールドの［要素ID］を入力してください。フィールド名やフィールドコードではなく、要素IDです（スペースの歯車 →［設定］で確認できます）。詳細・追加・編集画面の地図はこのスペースに表示されます。</p>
+        <input id="mapfieldcode" class="kintoneplugin-input-text" placeholder="例：map" list="spacerIds">
+        <datalist id="spacerIds"></datalist>
+        <p id="spacerHint" class="item-desc" style="margin-top: 6px;"></p>
+      </div>
+
+      <div class="kintoneplugin-group-item">
+        <h3>地図のズーム</h3>
+        <p class="item-desc" style="margin-bottom: 8px;">数字が大きいほど拡大されます。目安：10＝市町村全体、13＝市街地、15＝町丁目、17＝建物、18＝最大。</p>
+        <div class="flex-row">
+          <label class="flex-item">
+            一覧画面（推奨13）
+            <select class="kintoneplugin-dropdown zoom-select" id="indexZoom" style="width:80px; margin-left: 8px;"></select>
+          </label>
+          <label class="flex-item" style="margin-left: 30px;">
+            レコード画面（推奨17）
+            <select class="kintoneplugin-dropdown zoom-select" id="detailZoom" style="width:80px; margin-left: 8px;"></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="kintoneplugin-group-item">
+        <h3>地図の大きさ（デスクトップ）</h3>
+        <p class="item-desc" style="margin-bottom: 8px;">幅は画面に対する割合（%）、高さはピクセル（px）で、半角数字のみ入力してください。空欄の場合は推奨値になります。</p>
+        <div class="flex-row" style="margin-bottom: 12px;">
+          <label class="flex-item" style="width: 250px;">
+            一覧画面幅<input type="text" class="kintoneplugin-input-text kintoneplugin-input-short size-input" id="indexWidth" style="margin-left:auto;"><span>%</span>
+          </label>
+          <span class="item-desc">推奨値は65%です。</span>
+        </div>
+        <div class="flex-row" style="margin-bottom: 12px;">
+          <label class="flex-item" style="width: 250px;">
+            一覧画面高さ<input type="text" class="kintoneplugin-input-text kintoneplugin-input-short size-input" id="indexHeight" style="margin-left:auto;"><span>px</span>
+          </label>
+          <span class="item-desc">推奨値は370pxです。</span>
+        </div>
+        <div class="flex-row" style="margin-bottom: 12px;">
+          <label class="flex-item" style="width: 250px;">
+            レコード画面幅<input type="text" class="kintoneplugin-input-text kintoneplugin-input-short size-input" id="detailWidth" style="margin-left:auto;"><span>%</span>
+          </label>
+          <span class="item-desc">推奨値は100%です。</span>
+        </div>
+        <div class="flex-row">
+          <label class="flex-item" style="width: 250px;">
+            レコード画面高さ<input type="text" class="kintoneplugin-input-text kintoneplugin-input-short size-input" id="detailHeight" style="margin-left:auto;"><span>px</span>
+          </label>
+          <span class="item-desc">推奨値は370pxです。</span>
+        </div>
+        <p class="item-desc">モバイルでは幅は常に100%で表示します（高さはこの設定を使います）。</p>
+      </div>
+    </div>
+
+    <!-- カード4: 一覧画面 -->
+    <div class="config-group">
+      <h3 class="config-group-title">一覧画面</h3>
+
+      <div class="kintoneplugin-group-item">
+        <label class="flex-item">
+          <span style="font-weight: 600; margin-right: 8px;">ピンにマウスを重ねたとき表示するフィールド</span>
+          <select class="kintoneplugin-dropdown" id="tooltipField"><option value="">表示しない</option></select>
+        </label>
+        <p class="item-desc">一覧に表示されているレコード（そのページに表示中の分）だけを地図に表示します。ピンをクリックするとレコードを開きます。緯度・経度が空のレコードは表示されません。</p>
+      </div>
+
+      <div class="kintoneplugin-group-item">
+        <h3>地図を表示しない一覧</h3>
+        <p class="item-desc" style="margin-bottom: 8px;">チェックした一覧では地図を表示しません。カレンダー形式の一覧では常に表示しません。</p>
+        <div id="no-display"></div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button type="button" class="kintoneplugin-button-dialog-ok" id="submitButton">Save</button>
+      <button type="button" class="js-cancel-button kintoneplugin-button-dialog-cancel">Cancel</button>
+    </div>
+
+  </form>
+</section>

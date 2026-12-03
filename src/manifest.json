@@ -1,0 +1,51 @@
+{
+    "manifest_version": 1,
+    "version": "1.0.0",
+    "type": "APP",
+    "name": {
+        "ja": "kintoneで地図表示 Free版",
+        "en": "map for kintone Free"
+    },
+    "description": {
+        "ja": "kintoneの一覧・詳細・追加・編集画面に地図を表示し、地図クリックで緯度経度を入力できるプラグイン（Free版）",
+        "en": "Shows a map on kintone list and record views and fills latitude/longitude by clicking the map (Free edition)"
+    },
+    "icon": "image/icon.png",
+    "homepage_url": {
+        "ja": "https://www.pons-llc.com/kintone-plugins/map-display/free/"
+    },
+    "desktop": {
+        "js": [
+            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",
+            "js/cat.js",
+            "js/map.js"
+        ],
+        "css": [
+            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css",
+            "css/map.css"
+        ]
+    },
+    "mobile": {
+        "js": [
+            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",
+            "js/cat.js",
+            "js/map.js"
+        ],
+        "css": [
+            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css",
+            "css/map.css"
+        ]
+    },
+    "config": {
+        "html": "html/config.html",
+        "js": [
+            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",
+            "js/config.js"
+        ],
+        "css": [
+            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css",
+            "css/config.css"
+        ],
+        "required_params": []
+    }
+}

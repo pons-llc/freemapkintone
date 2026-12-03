@@ -1,0 +1,364 @@
+@charset "UTF-8";
+/* kintoneで地図表示 Free版 | MIT License | (c) 2026 合同会社Pons (Pons.LLC) */
+
+/* kintone Map Plugin Config - Modern UI */
+
+:root {
+  --primary-color: #3498db;
+  --primary-hover: #2980b9;
+  --border-color: #e3e7e8;
+  --bg-color: #f5f6f6;
+  --card-bg: #ffffff;
+  --text-main: #333333;
+  --text-sub: #777777;
+  --border-radius: 6px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+}
+
+.settings {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 20px 80px 20px; /* offset for fixed sticky footer */
+}
+
+.settings h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: var(--text-main);
+  border-bottom: 2px solid var(--primary-color);
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.settings > p {
+  color: var(--text-sub);
+  margin-bottom: 20px;
+}
+
+.settings a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.settings a:hover {
+  text-decoration: underline;
+}
+
+/* Card Layout */
+.config-group {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+}
+
+.config-group-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+}
+
+/* Overriding and refreshing standard kintone classes */
+.kintoneplugin-row {
+  margin-bottom: 16px;
+}
+
+.kintoneplugin-row h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 8px 0;
+  color: var(--text-main);
+}
+
+.kintoneplugin-group-item {
+  margin-bottom: 24px;
+}
+
+.kintoneplugin-group-item:last-child {
+  margin-bottom: 0;
+}
+
+.kintoneplugin-group-item h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.item-desc {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+/* Inputs & Dropdowns */
+.kintoneplugin-input-text,
+.kintoneplugin-dropdown {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.kintoneplugin-input-text:focus,
+.kintoneplugin-dropdown:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.kintoneplugin-input-text[type="url"] {
+  max-width: 100%;
+}
+
+.kintoneplugin-input-short {
+  display: inline-block;
+  width: 100px;
+  margin-right: 8px;
+}
+
+.flex-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.flex-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Map area */
+#config-map {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+/* Table styling */
+.kintoneplugin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  background: transparent;
+}
+
+.kintoneplugin-table-th {
+  text-align: left;
+  padding: 10px 12px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  font-weight: 600;
+  font-size: 13px;
+  color: #555;
+}
+
+.kintoneplugin-table td {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  vertical-align: middle;
+}
+
+.kintoneplugin-table td .kintoneplugin-input-text,
+.kintoneplugin-table td .kintoneplugin-dropdown {
+  width: 100%;
+  max-width: none;
+  padding: 6px 8px;
+}
+
+/* Buttons */
+.kintoneplugin-button-normal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #333;
+  background-color: #f7f9fa;
+  border: 1px solid #e3e7e8;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.kintoneplugin-button-normal:hover {
+  background-color: #eef1f2;
+}
+
+.kintoneplugin-button-remove {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #e74c3c;
+  background-color: transparent;
+  border: 1px solid #e74c3c;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.kintoneplugin-button-remove:hover {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+/* Checkbox & Radio */
+input[type="radio"], input[type="checkbox"] {
+  accent-color: var(--primary-color);
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* Fixed Bottom Bar */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  z-index: 1000;
+}
+
+.kintoneplugin-button-dialog-ok {
+  padding: 10px 32px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.kintoneplugin-button-dialog-ok:hover {
+  background-color: var(--primary-hover);
+}
+
+.kintoneplugin-button-dialog-cancel {
+  padding: 10px 24px;
+  background-color: #f7f9fa;
+  color: #333;
+  border: 1px solid #d4d8d9;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.kintoneplugin-button-dialog-cancel:hover {
+  background-color: #eef1f2;
+}
+
+/* ===== Free版: 設定ガイド ===== */
+.guide-steps {
+  margin: 0;
+  padding-left: 22px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+.guide-steps li { margin-bottom: 6px; }
+.guide-steps code,
+.guide-note code {
+  background: #f1f3f4;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+.guide-note {
+  background: #f7fbff;
+  border-left: 4px solid var(--primary-color);
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #444;
+}
+.guide-note.warn {
+  background: #fff8f0;
+  border-left-color: #e67e22;
+}
+.guide-note p { margin: 0 0 6px; }
+.guide-note p:last-child { margin-bottom: 0; }
+.guide-table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.guide-table th,
+.guide-table td {
+  border: 1px solid #ddd;
+  padding: 6px 10px;
+  text-align: left;
+}
+.guide-table th { background: #f9f9f9; font-weight: 600; }
+.guide-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.guide-table tr.recommended td { background: #eef8ee; font-weight: 600; }
+
+/* 精度チェック結果 */
+.precision-check {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.precision-check:empty { display: none; }
+.precision-check.ok { background: #eef8ee; border-color: #b7dfb7; }
+.precision-check.ng { background: #fff4f2; border-color: #f0b9ae; }
+.precision-check.info { background: #f7f9fa; }
+.precision-check ul { margin: 4px 0; padding-left: 20px; }
+.precision-check .kintoneplugin-button-normal { margin-top: 8px; }
+
+details.guide-details { margin-top: 8px; font-size: 13px; }
+details.guide-details summary { cursor: pointer; color: var(--primary-color); font-weight: 500; }
