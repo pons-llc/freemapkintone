@@ -31,8 +31,11 @@ kintone のレコードを地図に表示する無料のプラグインです（
 - `src/js/map.js` 一覧・詳細・追加・編集画面の地図（PC・モバイル共通）
 - `src/js/cat.js` 一覧の地図の右下にいる猫（使い方のヘルプと、有料版の案内）
 - `src/js/config.js` / `src/html/config.html` 設定画面
-- 地図ライブラリ：[Leaflet](https://leafletjs.com/) 1.9.4（BSD-2-Clause、CDNから読み込み）
+- `src/js/leaflet.js` / `src/css/leaflet.css` 地図ライブラリ [Leaflet](https://leafletjs.com/) 1.9.4（BSD-2-Clause）。プラグインに同梱しているので CDN には通信しない。leaflet.js は配布物そのまま、leaflet.css は画像の参照を data URI に置き換え、先頭に Leaflet のライセンス文を入れている
+- `src/js/leaflet-icons.js` Leaflet の標準ピンの画像を data URI で指定（leaflet.js の直後に読み込む）
 
 ## ライセンス
 
 MIT License © 2026 合同会社Pons (Pons.LLC)
+
+同梱している Leaflet 1.9.4 は BSD 2-Clause License（© 2010-2023 Volodymyr Agafonkin, © 2010-2011 CloudMade）です。ライセンス文は `src/css/leaflet.css` の先頭にあります。

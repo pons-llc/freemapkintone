@@ -1,6 +1,6 @@
 {
     "manifest_version": 1,
-    "version": "1.0.0",
+    "version": "1.1.0",
     "type": "APP",
     "name": {
         "ja": "kintoneで地図表示 Free版",
@@ -16,34 +16,37 @@
     },
     "desktop": {
         "js": [
-            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",
+            "js/leaflet.js",
+            "js/leaflet-icons.js",
             "js/cat.js",
             "js/map.js"
         ],
         "css": [
-            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css",
+            "css/leaflet.css",
             "css/map.css"
         ]
     },
     "mobile": {
         "js": [
-            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",
+            "js/leaflet.js",
+            "js/leaflet-icons.js",
             "js/cat.js",
             "js/map.js"
         ],
         "css": [
-            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css",
+            "css/leaflet.css",
             "css/map.css"
         ]
     },
     "config": {
         "html": "html/config.html",
         "js": [
-            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",
+            "js/leaflet.js",
+            "js/leaflet-icons.js",
             "js/config.js"
         ],
         "css": [
-            "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css",
+            "css/leaflet.css",
             "css/config.css"
         ],
         "required_params": []
